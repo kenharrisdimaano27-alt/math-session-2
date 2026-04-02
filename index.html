@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Math Practice</title>
+<style>
+:root{
+  --uae-red:#e11d2e; --uae-green:#15803d; --uae-black:#111827;
+  --bronze:#b7791f; --silver:#94a3b8; --gold:#d4a017;
+  --sky:#eef8ff; --sand:#f8ecd7; --card:#ffffff; --ink:#1f2937;
+  --muted:#6b7280; --line:#d7dbe1; --good:#15803d; --bad:#dc2626; --soft:#f8fafc;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky) 0 38%, #f9f4eb 38% 100%)}
+.wrap{max-width:1180px;margin:auto;padding:18px}
+.hero,.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 28px rgba(0,0,0,.08)}
+.hero{padding:20px;margin-bottom:16px}
+.card{padding:18px}
+h1,h2,h3,p{margin:0}
+h1{font-size:32px}
+.uae-bar{height:8px;border-radius:999px;margin-bottom:14px;background:linear-gradient(90deg,var(--uae-red) 0 25%, #fff 25% 50%, var(--uae-green) 50% 75%, var(--uae-black) 75% 100%)}
+.top-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:16px;margin-top:16px}
+.student-box,.report-box{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:16px}
+.field-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:end;margin-top:10px}
+.field-row.report-actions{grid-template-columns:1fr 1fr 1fr}
+label{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:6px}
+select,button,input{font-family:inherit;border-radius:16px;font-size:16px;padding:12px 14px}
+select,input{border:1px solid var(--line);width:100%;background:#fff}
+button{border:none;font-weight:900;cursor:pointer;transition:transform .12s ease,opacity .15s ease}
+button:hover{transform:translateY(-1px)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.dark{background:#111827;color:#fff}
+.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.mission-box{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.mission{border:none;border-radius:22px;padding:20px 16px;cursor:pointer;color:white;font-weight:900;text-align:center;box-shadow:0 10px 22px rgba(0,0,0,.12);font-size:20px}
+.mission small{display:block;margin-top:8px;font-size:14px;font-weight:700;opacity:.95}
+.bronze{background:linear-gradient(180deg,#c48a31,var(--bronze))}
+.silver{background:linear-gradient(180deg,#b9c4d2,var(--silver));color:#1f2937}
+.gold{background:linear-gradient(180deg,#f2cf5b,var(--gold));color:#1f2937}
+.activity{display:none;margin-top:16px;padding:18px}
+.activity.show{display:block}
+.scene{position:relative;min-height:250px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#dff2ff 0 50%, var(--sand) 50% 100%);padding:16px;margin-bottom:16px}
+.sun{position:absolute;right:18px;top:14px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #fff3b4 0%, #f7cc4e 58%, #e6a52d 100%);box-shadow:0 0 0 10px rgba(247,204,78,.16)}
+.cloud{position:absolute;width:120px;height:38px;background:rgba(255,255,255,.82);border-radius:999px}
+.c1{top:24px;left:-130px;animation:cloudMove 22s linear infinite}
+.c2{top:64px;left:-220px;animation:cloudMove 30s linear infinite}
+@keyframes cloudMove{from{transform:translateX(0)}to{transform:translateX(1240px)}}
+.dune{position:absolute;bottom:-18px;border-radius:50% 50% 0 0}
+.d1{left:-5%;width:45%;height:92px;background:#efd4a1}
+.d2{right:-5%;width:50%;height:110px;background:#e8c98a}
+.scene-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{background:rgba(255,255,255,.92);border:1px solid rgba(0,0,0,.06);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:800}
+.badge{background:rgba(17,24,39,.92);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:800}
+.big-center{position:relative;z-index:2;text-align:center;min-height:130px;display:flex;justify-content:center;align-items:center;gap:24px;margin-top:14px}
+.floaty{animation:float 2.6s ease-in-out infinite}
+.floaty:nth-child(2){animation-delay:.5s}
+.floaty:nth-child(3){animation-delay:1s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.prompt{text-align:center;font-size:22px;font-weight:900;margin-top:4px}
+.question-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:14px}
+.question{text-align:center;font-size:34px;font-weight:900;line-height:1.4;margin:8px 0}
+.speak-btn{padding:12px 16px;font-size:18px;border-radius:16px;background:#111827;color:#fff;border:none}
+.progress-text{text-align:center;font-size:15px;color:var(--muted);font-weight:700;margin-top:8px}
+.feedback{min-height:32px;text-align:center;font-size:20px;font-weight:900;margin-top:14px}
+.goodText{color:var(--good)} .badText{color:var(--bad)}
+.progressOuter{margin-top:14px;height:16px;background:#eceff3;border-radius:999px;overflow:hidden}
+.progressInner{height:100%;width:0%;background:linear-gradient(90deg,var(--uae-green),#16a34a);transition:width .35s ease}
+.hint{margin-top:12px;padding:12px 14px;border-radius:16px;background:#f8fafc;border:1px solid var(--line);font-weight:700;color:#475569;text-align:center}
+.footer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.winner{display:none;margin-top:14px;padding:16px;border-radius:18px;background:#ecfdf5;border:1px solid #bbf7d0;text-align:center;font-size:24px;font-weight:900;color:#166534}
+.winner.show{display:block}
+
+/* Bronze */
+.compare-board{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}
+.group-card{border:2px solid var(--line);border-radius:20px;background:#fff;padding:14px;text-align:center}
+.group-card h4{margin:0 0 8px 0;font-size:18px}
+.counter-grid{display:grid;grid-template-columns:repeat(4,22px);gap:10px;justify-content:center;min-height:110px;align-content:center}
+.counter{width:22px;height:22px;border-radius:50%;background:#2563eb}
+.compare-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.choice-btn,.op-btn,.num-btn{padding:18px;border-radius:18px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:900;transition:transform .12s ease,border-color .12s ease,background .12s ease}
+.choice-btn:hover,.op-btn:hover,.num-btn:hover,.picture-btn:hover{transform:translateY(-1px)}
+.choice-btn.good,.op-btn.good,.num-btn.good,.picture-btn.good,.step-btn.good{border-color:#16a34a;background:#ecfdf5;color:#166534}
+.choice-btn.bad,.op-btn.bad,.num-btn.bad,.picture-btn.bad,.step-btn.bad{border-color:#dc2626;background:#fef2f2;color:#991b1b}
+
+/* Silver */
+.silver-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.visual-box,.step-box{border:2px solid var(--line);border-radius:20px;background:#fff;padding:16px;min-height:250px}
+.visual-scene{display:flex;justify-content:center;align-items:center;min-height:160px;font-size:56px;gap:10px;flex-wrap:wrap}
+.equation-strip{margin-top:10px;padding:12px;border-radius:16px;background:#eff6ff;border:1px solid #bfdbfe;text-align:center;font-size:22px;font-weight:900;color:#1d4ed8}
+.op-row,.eq-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.step-title{font-size:18px;font-weight:900}
+.step-sub{margin-top:6px;color:var(--muted);font-size:14px;font-weight:700}
+.step-chip{display:inline-block;padding:6px 10px;border-radius:999px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-weight:900;font-size:13px;margin-top:8px}
+
+/* Gold */
+.gold-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.problem-card,.solve-card{border:2px solid var(--line);border-radius:20px;background:#fff;padding:16px}
+.problem-icons{display:flex;justify-content:center;gap:18px;font-size:56px;min-height:90px;align-items:center}
+.problem-text{margin-top:10px;padding:14px;border-radius:16px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-weight:900;line-height:1.5}
+.step-stack{display:grid;gap:12px}
+.step-panel{padding:12px;border-radius:16px;border:1px solid var(--line);background:#f8fafc}
+.step-panel .title{font-weight:900}
+.step-panel .mini{font-size:13px;color:var(--muted);font-weight:700;margin-top:4px}
+.picture-btn,.step-btn{padding:14px;border-radius:16px;border:2px solid var(--line);background:#fff;font-weight:900;cursor:pointer}
+.picture-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.answer-area{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:12px}
+.unit-pill{padding:12px 16px;border-radius:16px;background:#eff6ff;border:1px solid #bfdbfe;font-weight:900;color:#1d4ed8;display:flex;align-items:center;justify-content:center}
+
+.tiny{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
+.report-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.report-table th,.report-table td{border:1px solid var(--line);padding:8px;text-align:left}
+.report-table th{background:#f8fafc}
+.report-wrap{margin-top:10px;max-height:320px;overflow:auto}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.summary-card{background:white;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.summary-card .k{font-size:12px;color:var(--muted);font-weight:700}
+.summary-card .v{font-size:22px;font-weight:900;margin-top:4px}
+
+@media print{
+  body{background:white}
+  .mission-box,.activity,.student-box button,#autoReadBtn,.field-row,.tiny{display:none !important}
+  .hero,.report-box{box-shadow:none;border:1px solid #ccc}
+  .top-grid{grid-template-columns:1fr}
+  .wrap{max-width:100%;padding:0}
+}
+@media (max-width:900px){
+  .top-grid,.mission-box,.compare-board,.compare-buttons,.silver-wrap,.gold-wrap,.op-row,.eq-row,.picture-grid,.summary-grid,.field-row,.question-row,.footer,.field-row.report-actions,.answer-area{grid-template-columns:1fr}
+  .big-center{flex-direction:column}
+  .question{font-size:28px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="uae-bar"></div>
+    <h1>Math Practice</h1>
+
+    <div class="top-grid">
+      <div class="student-box">
+        <h3>Student Setup</h3>
+        <div class="field-row">
+          <div>
+            <label for="studentSelect">Choose student</label>
+            <select id="studentSelect">
+              <option value="">Select student</option>
+              <option>6A Abdulla Ahmed</option>
+              <option>6A Falah Mohamed</option>
+              <option>6A Nahyan Jumaa</option>
+              <option>6B Mohamed Abdulla</option>
+              <option>6D Khaled Fahed</option>
+              <option>6E Ahmed Zayed</option>
+              <option>6E Mohamed Hamad</option>
+              <option>6E Khalid Saleh</option>
+            </select>
+          </div>
+          <button class="dark" onclick="saveCurrentStudent()">Save Student</button>
+          <button class="light" onclick="toggleAutoRead()" id="autoReadBtn">Auto Read: Off</button>
+        </div>
+        <div class="field-row" style="grid-template-columns:1fr 1fr;">
+          <button class="light" onclick="readWholePage()">🔊 Read Page</button>
+          <button class="light" onclick="resetAllActivities()">Restart All</button>
+        </div>
+        <div class="tiny">Results save in this browser using local storage. The compiled report collects all saved students on this same device/browser.</div>
+      </div>
+
+      <div class="report-box">
+        <h3>Teacher Summary</h3>
+        <div class="summary-grid">
+          <div class="summary-card"><div class="k">Students</div><div class="v" id="sumStudents">0</div></div>
+          <div class="summary-card"><div class="k">Avg Bronze</div><div class="v" id="avgBronze">0%</div></div>
+          <div class="summary-card"><div class="k">Avg Silver</div><div class="v" id="avgSilver">0%</div></div>
+          <div class="summary-card"><div class="k">Avg Gold</div><div class="v" id="avgGold">0%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mission-box">
+      <button class="mission bronze" onclick="showActivity('bronze')">BRONZE<small>Count and Compare</small></button>
+      <button class="mission silver" onclick="showActivity('silver')">SILVER<small>Choose the Operation</small></button>
+      <button class="mission gold" onclick="showActivity('gold')">GOLD<small>Solve the Situation</small></button>
+    </div>
+  </div>
+
+  <div id="bronze" class="card activity show">
+    <div class="scene">
+      <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="dune d1"></div><div class="dune d2"></div>
+      <div class="scene-top"><div class="tag">🟤 Bronze</div><div class="badge">Count and Compare</div><div class="tag">Visual Number Sense</div></div>
+      <div class="big-center"><div class="floaty" style="font-size:56px">🔵</div><div class="floaty" style="font-size:56px">⚖️</div><div class="floaty" style="font-size:56px">🟢</div></div>
+    </div>
+    <div class="prompt">Look at the groups and compare them.</div>
+    <div class="question-row"><div class="question" id="bronzeQ"></div><button class="speak-btn" onclick="speakBronze()">🔊 Read Task</button></div>
+    <div class="compare-board">
+      <div class="group-card"><h4>Group A</h4><div class="counter-grid" id="groupA"></div></div>
+      <div class="group-card"><h4>Group B</h4><div class="counter-grid" id="groupB"></div></div>
+    </div>
+    <div class="compare-buttons" id="bronzeChoices"></div>
+    <div class="progress-text" id="bronzeProgressText">Question 1 of 5</div>
+    <div class="feedback" id="bronzeFeedback"></div>
+    <div class="progressOuter"><div class="progressInner" id="bronzeProgress"></div></div>
+    <div class="hint">Bronze helps you compare groups and numbers before solving bigger problems.</div>
+    <div class="footer"><button class="light" onclick="nextBronze()">Next</button><button class="light" onclick="resetBronze()">Restart</button></div>
+    <div class="winner" id="bronzeWinner"></div>
+  </div>
+
+  <div id="silver" class="card activity">
+    <div class="scene">
+      <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="dune d1"></div><div class="dune d2"></div>
+      <div class="scene-top"><div class="tag">⚪ Silver</div><div class="badge">Choose the Operation</div><div class="tag">Operation Meaning</div></div>
+      <div class="big-center"><div class="floaty" style="font-size:56px">➕</div><div class="floaty" style="font-size:56px">➖</div><div class="floaty" style="font-size:56px">✖️➗</div></div>
+    </div>
+    <div class="prompt">First choose the operation. Then choose the matching equation.</div>
+    <div class="question-row"><div class="question" id="silverQ"></div><button class="speak-btn" onclick="speakSilver()">🔊 Read Task</button></div>
+    <div class="silver-wrap">
+      <div class="visual-box">
+        <div class="visual-scene" id="silverVisual"></div>
+        <div class="equation-strip" id="silverStrip">What operation fits this situation?</div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Step 1: Choose the operation</div>
+        <div class="step-sub">Add, subtract, multiply, or divide</div>
+        <div class="op-row" id="operationChoices"></div>
+        <div class="step-chip" id="selectedOp">No operation chosen yet</div>
+        <div class="step-title" style="margin-top:14px">Step 2: Choose the correct equation</div>
+        <div class="step-sub">Pick the equation that matches the situation</div>
+        <div class="eq-row" id="equationChoices"></div>
+      </div>
+    </div>
+    <div class="progress-text" id="silverProgressText">Question 1 of 5</div>
+    <div class="feedback" id="silverFeedback"></div>
+    <div class="progressOuter"><div class="progressInner" id="silverProgress"></div></div>
+    <div class="hint">Silver helps you decide what the problem is asking you to do.</div>
+    <div class="footer"><button class="light" onclick="nextSilver()">Next</button><button class="light" onclick="resetSilver()">Restart</button></div>
+    <div class="winner" id="silverWinner"></div>
+  </div>
+
+  <div id="gold" class="card activity">
+    <div class="scene">
+      <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="dune d1"></div><div class="dune d2"></div>
+      <div class="scene-top"><div class="tag">🟡 Gold</div><div class="badge">Solve the Situation</div><div class="tag">Step by Step</div></div>
+      <div class="big-center"><div class="floaty" style="font-size:56px">💵</div><div class="floaty" style="font-size:56px">🧃</div><div class="floaty" style="font-size:56px">🚌</div></div>
+    </div>
+    <div class="prompt">Read the problem. Find the numbers, choose the operation, and type the answer.</div>
+    <div class="question-row"><div class="question" id="goldQ"></div><button class="speak-btn" onclick="speakGold()">🔊 Read Task</button></div>
+    <div class="gold-wrap">
+      <div class="problem-card">
+        <div class="problem-icons" id="goldIcons"></div>
+        <div class="problem-text" id="goldText"></div>
+      </div>
+      <div class="solve-card">
+        <div class="step-stack">
+          <div class="step-panel">
+            <div class="title">Step 1: What numbers do we know?</div>
+            <div class="mini">Choose the number pair from the problem.</div>
+            <div class="picture-grid" id="goldNumbers"></div>
+          </div>
+          <div class="step-panel">
+            <div class="title">Step 2: What operation do we use?</div>
+            <div class="mini">Choose the correct operation.</div>
+            <div class="picture-grid" id="goldOperation"></div>
+          </div>
+          <div class="step-panel">
+            <div class="title">Step 3: What is the answer?</div>
+            <div class="mini">Type the final answer.</div>
+            <div class="answer-area">
+              <input id="goldAnswer" type="text" placeholder="Type the answer">
+              <div class="unit-pill" id="goldUnit">Answer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="progress-text" id="goldProgressText">Question 1 of 5</div>
+    <div class="feedback" id="goldFeedback"></div>
+    <div class="progressOuter"><div class="progressInner" id="goldProgress"></div></div>
+    <div class="hint">Gold helps you solve real-life math situations step by step.</div>
+    <div class="footer"><button class="light" onclick="checkGoldAnswer()">Check Answer</button><button class="light" onclick="resetGold()">Restart</button></div>
+    <div class="winner" id="goldWinner"></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Compiled Report</h3>
+    <div class="field-row report-actions">
+      <button class="light" onclick="downloadCSV()">Download CSV</button>
+      <button class="light" onclick="window.print()">Print / Save PDF</button>
+      <button class="light" onclick="clearAllReports()">Clear Reports</button>
+    </div>
+    <div class="report-wrap">
+      <table class="report-table">
+        <thead><tr><th>Student</th><th>Bronze</th><th>Silver</th><th>Gold</th><th>Updated</th></tr></thead>
+        <tbody id="reportBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const REPORT_KEY='math_session2_reports_v1';
+let autoRead=false;
+
+/* Bronze data */
+const bronzeData=[
+  {q:'Which group has more?', a:7, b:4, options:['Group A','Group B','Equal'], answer:'Group A', read:'Which group has more?'},
+  {q:'Which group has fewer?', a:5, b:8, options:['Group A','Group B','Equal'], answer:'Group A', read:'Which group has fewer?'},
+  {q:'Are the groups equal?', a:6, b:6, options:['Group A','Group B','Equal'], answer:'Equal', read:'Are the groups equal?'},
+  {q:'Which group is bigger?', a:3, b:9, options:['Group A','Group B','Equal'], answer:'Group B', read:'Which group is bigger?'},
+  {q:'Which group has fewer?', a:10, b:7, options:['Group A','Group B','Equal'], answer:'Group B', read:'Which group has fewer?'}
+];
+
+/* Silver data */
+const silverData=[
+  {q:'There are 3 bags with 2 balls in each bag.', visual:'👜 ⚽⚽ &nbsp;&nbsp; 👜 ⚽⚽ &nbsp;&nbsp; 👜 ⚽⚽', op:'Multiply', opChoices:['Add','Multiply','Subtract','Divide'], equations:['3 × 2 = 6','3 + 2 = 5','6 ÷ 2 = 2','6 - 2 = 4'], eqAnswer:'3 × 2 = 6'},
+  {q:'There are 8 sweets shared with 2 students.', visual:'🍬🍬🍬🍬🍬🍬🍬🍬 ➡️ 🧒🧒', op:'Divide', opChoices:['Add','Multiply','Subtract','Divide'], equations:['8 ÷ 2 = 4','8 + 2 = 10','2 × 4 = 6','8 - 2 = 7'], eqAnswer:'8 ÷ 2 = 4'},
+  {q:'There are 5 apples and 3 apples.', visual:'🍎🍎🍎🍎🍎 + 🍎🍎🍎', op:'Add', opChoices:['Add','Multiply','Subtract','Divide'], equations:['5 + 3 = 8','5 × 3 = 15','5 - 3 = 2','8 ÷ 2 = 4'], eqAnswer:'5 + 3 = 8'},
+  {q:'There are 9 students. 4 go home.', visual:'🧒🧒🧒🧒🧒🧒🧒🧒🧒 ➡️ 🏠', op:'Subtract', opChoices:['Add','Multiply','Subtract','Divide'], equations:['9 - 4 = 5','9 + 4 = 13','9 ÷ 4 = 2','4 × 2 = 8'], eqAnswer:'9 - 4 = 5'},
+  {q:'There are 4 rows of 2 chairs.', visual:'🪑🪑<br>🪑🪑<br>🪑🪑<br>🪑🪑', op:'Multiply', opChoices:['Add','Multiply','Subtract','Divide'], equations:['4 × 2 = 8','4 + 2 = 6','8 ÷ 2 = 2','8 - 2 = 5'], eqAnswer:'4 × 2 = 8'}
+];
+
+/* Gold data */
+const goldData=[
+  {icons:'🧃 + 🥪', text:'A juice costs 4 AED. A sandwich costs 6 AED. How much together?', pairs:['4 and 6','4 and 2','6 and 1','10 and 4'], pairAnswer:'4 and 6', opChoices:['Add','Subtract','Multiply','Divide'], opAnswer:'Add', answer:'10', unit:'AED'},
+  {icons:'🚌 + 🎫', text:'A bus ticket costs 3 AED. A museum ticket costs 5 AED. How much together?', pairs:['3 and 5','3 and 2','5 and 5','8 and 1'], pairAnswer:'3 and 5', opChoices:['Add','Subtract','Multiply','Divide'], opAnswer:'Add', answer:'8', unit:'AED'},
+  {icons:'🍎🍎🍎🍎🍎🍎 ➡️ 🧒🧒', text:'There are 6 apples. They are shared with 2 students. How many apples for each student?', pairs:['6 and 2','6 and 4','2 and 2','3 and 6'], pairAnswer:'6 and 2', opChoices:['Add','Subtract','Multiply','Divide'], opAnswer:'Divide', answer:'3', unit:'each'},
+  {icons:'⚽⚽⚽ + ⚽⚽', text:'A boy has 3 footballs. His friend gives him 2 more. How many footballs now?', pairs:['3 and 2','5 and 2','3 and 3','2 and 1'], pairAnswer:'3 and 2', opChoices:['Add','Subtract','Multiply','Divide'], opAnswer:'Add', answer:'5', unit:'balls'},
+  {icons:'👦👦👦👦👦👦👦👦 ➡️ 3 groups', text:'There are 8 students. They make 2 equal groups. How many students in each group?', pairs:['8 and 2','8 and 3','2 and 2','4 and 8'], pairAnswer:'8 and 2', opChoices:['Add','Subtract','Multiply','Divide'], opAnswer:'Divide', answer:'4', unit:'each'}
+];
+
+/* State */
+let bronzeIndex=0, bronzeCorrect=0, bronzeLocked=false;
+let silverIndex=0, silverCorrect=0, silverLocked=false, silverSelectedOp=null;
+let goldIndex=0, goldCorrect=0, goldLocked=false, goldSelectedPair=null, goldSelectedOp=null;
+
+/* Speech */
+function speakText(text){
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter=new SpeechSynthesisUtterance(text);
+  utter.rate=0.88; utter.pitch=1; utter.lang='en-US';
+  window.speechSynthesis.speak(utter);
+}
+function toggleAutoRead(){
+  autoRead=!autoRead;
+  document.getElementById('autoReadBtn').textContent='Auto Read: ' + (autoRead ? 'On' : 'Off');
+}
+function readWholePage(){
+  speakText('Math Practice. Bronze is count and compare. Silver is choose the operation. Gold is solve the situation.');
+}
+function showActivity(id){
+  document.querySelectorAll('.activity').forEach(a=>a.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+  if(autoRead){
+    if(id==='bronze') speakBronze();
+    if(id==='silver') speakSilver();
+    if(id==='gold') speakGold();
+  }
+}
+
+/* Helpers */
+function getStudentName(){
+  const v=document.getElementById('studentSelect').value;
+  return v || 'No student selected';
+}
+function renderCounters(targetId, count){
+  const box=document.getElementById(targetId);
+  box.innerHTML='';
+  for(let i=0;i<count;i++){
+    const d=document.createElement('div');
+    d.className='counter';
+    box.appendChild(d);
+  }
+}
+
+/* Bronze */
+function renderBronze(){
+  const item=bronzeData[bronzeIndex];
+  document.getElementById('bronzeQ').textContent=item.q;
+  renderCounters('groupA', item.a);
+  renderCounters('groupB', item.b);
+  const box=document.getElementById('bronzeChoices');
+  box.innerHTML='';
+  item.options.forEach(opt=>{
+    const btn=document.createElement('button');
+    btn.className='choice-btn';
+    btn.textContent=opt;
+    btn.onclick=()=>answerBronze(opt,btn);
+    box.appendChild(btn);
+  });
+  document.getElementById('bronzeProgressText').textContent='Question '+(bronzeIndex+1)+' of '+bronzeData.length;
+  document.getElementById('bronzeFeedback').textContent='';
+  document.getElementById('bronzeFeedback').className='feedback';
+  document.getElementById('bronzeProgress').style.width=(bronzeIndex/bronzeData.length*100)+'%';
+  document.getElementById('bronzeWinner').classList.remove('show');
+  bronzeLocked=false;
+  if(autoRead && document.getElementById('bronze').classList.contains('show')) speakBronze();
+}
+function answerBronze(choice, el){
+  if(bronzeLocked) return;
+  bronzeLocked=true;
+  const item=bronzeData[bronzeIndex];
+  const fb=document.getElementById('bronzeFeedback');
+  if(choice===item.answer){
+    bronzeCorrect++;
+    el.classList.add('good');
+    fb.textContent='Correct!';
+    fb.className='feedback goodText';
+  }else{
+    el.classList.add('bad');
+    fb.textContent='Try again. Compare the groups carefully.';
+    fb.className='feedback badText';
+  }
+}
+function nextBronze(){
+  if(bronzeIndex < bronzeData.length-1){ bronzeIndex++; renderBronze(); }
+  else{
+    document.getElementById('bronzeProgress').style.width='100%';
+    const w=document.getElementById('bronzeWinner');
+    w.textContent='Bronze complete! You got ' + bronzeCorrect + ' out of ' + bronzeData.length + '.';
+    w.classList.add('show');
+    updateStudentReport();
+  }
+}
+function resetBronze(){ bronzeIndex=0; bronzeCorrect=0; renderBronze(); }
+function speakBronze(){
+  const item=bronzeData[bronzeIndex];
+  speakText(item.read + ' Group A has ' + item.a + '. Group B has ' + item.b + '.');
+}
+
+/* Silver */
+function renderSilver(){
+  const item=silverData[silverIndex];
+  silverSelectedOp=null;
+  document.getElementById('silverQ').textContent=item.q;
+  document.getElementById('silverVisual').innerHTML=item.visual;
+  document.getElementById('silverStrip').textContent='What operation fits this situation?';
+  document.getElementById('selectedOp').textContent='No operation chosen yet';
+
+  const opBox=document.getElementById('operationChoices');
+  opBox.innerHTML='';
+  item.opChoices.forEach(opt=>{
+    const btn=document.createElement('button');
+    btn.className='op-btn';
+    btn.textContent=opt;
+    btn.onclick=()=>selectSilverOp(opt,btn);
+    opBox.appendChild(btn);
+  });
+
+  const eqBox=document.getElementById('equationChoices');
+  eqBox.innerHTML='';
+  item.equations.forEach(eq=>{
+    const btn=document.createElement('button');
+    btn.className='num-btn';
+    btn.textContent=eq;
+    btn.onclick=()=>answerSilver(eq,btn);
+    eqBox.appendChild(btn);
+  });
+
+  document.getElementById('silverProgressText').textContent='Question '+(silverIndex+1)+' of '+silverData.length;
+  document.getElementById('silverFeedback').textContent='';
+  document.getElementById('silverFeedback').className='feedback';
+  document.getElementById('silverProgress').style.width=(silverIndex/silverData.length*100)+'%';
+  document.getElementById('silverWinner').classList.remove('show');
+  silverLocked=false;
+  if(autoRead && document.getElementById('silver').classList.contains('show')) speakSilver();
+}
+function selectSilverOp(opt, el){
+  if(silverLocked) return;
+  silverSelectedOp=opt;
+  document.getElementById('selectedOp').textContent='Chosen operation: ' + opt;
+  [...document.querySelectorAll('#operationChoices .op-btn')].forEach(b=>b.style.outline='none');
+  el.style.outline='3px solid #2563eb';
+}
+function answerSilver(eq, el){
+  if(silverLocked) return;
+  const item=silverData[silverIndex];
+  const fb=document.getElementById('silverFeedback');
+  if(!silverSelectedOp){
+    fb.textContent='Choose the operation first.';
+    fb.className='feedback badText';
+    return;
+  }
+  silverLocked=true;
+  const opCorrect = silverSelectedOp===item.op;
+  const eqCorrect = eq===item.eqAnswer;
+  if(opCorrect && eqCorrect){
+    silverCorrect++;
+    el.classList.add('good');
+    fb.textContent='Correct! Good operation and good equation.';
+    fb.className='feedback goodText';
+  }else{
+    el.classList.add('bad');
+    fb.textContent='Check the operation and the equation.';
+    fb.className='feedback badText';
+  }
+}
+function nextSilver(){
+  if(silverIndex < silverData.length-1){ silverIndex++; renderSilver(); }
+  else{
+    document.getElementById('silverProgress').style.width='100%';
+    const w=document.getElementById('silverWinner');
+    w.textContent='Silver complete! You got ' + silverCorrect + ' out of ' + silverData.length + '.';
+    w.classList.add('show');
+    updateStudentReport();
+  }
+}
+function resetSilver(){ silverIndex=0; silverCorrect=0; silverSelectedOp=null; renderSilver(); }
+function speakSilver(){
+  const item=silverData[silverIndex];
+  speakText(item.q + ' Choose the operation. Then choose the equation.');
+}
+
+/* Gold */
+function renderGold(){
+  const item=goldData[goldIndex];
+  goldSelectedPair=null; goldSelectedOp=null; goldLocked=false;
+  document.getElementById('goldQ').textContent='Read the problem and solve it.';
+  document.getElementById('goldIcons').innerHTML=item.icons;
+  document.getElementById('goldText').textContent=item.text;
+  document.getElementById('goldUnit').textContent=item.unit;
+  document.getElementById('goldAnswer').value='';
+
+  const pairBox=document.getElementById('goldNumbers');
+  pairBox.innerHTML='';
+  item.pairs.forEach(p=>{
+    const btn=document.createElement('button');
+    btn.className='picture-btn';
+    btn.textContent=p;
+    btn.onclick=()=>selectGoldPair(p,btn);
+    pairBox.appendChild(btn);
+  });
+
+  const opBox=document.getElementById('goldOperation');
+  opBox.innerHTML='';
+  item.opChoices.forEach(op=>{
+    const btn=document.createElement('button');
+    btn.className='step-btn';
+    btn.textContent=op;
+    btn.onclick=()=>selectGoldOp(op,btn);
+    opBox.appendChild(btn);
+  });
+
+  document.getElementById('goldProgressText').textContent='Question '+(goldIndex+1)+' of '+goldData.length;
+  document.getElementById('goldFeedback').textContent='';
+  document.getElementById('goldFeedback').className='feedback';
+  document.getElementById('goldProgress').style.width=(goldIndex/goldData.length*100)+'%';
+  document.getElementById('goldWinner').classList.remove('show');
+  if(autoRead && document.getElementById('gold').classList.contains('show')) speakGold();
+}
+function selectGoldPair(pair, el){
+  if(goldLocked) return;
+  goldSelectedPair=pair;
+  [...document.querySelectorAll('#goldNumbers .picture-btn')].forEach(b=>b.style.outline='none');
+  el.style.outline='3px solid #2563eb';
+}
+function selectGoldOp(op, el){
+  if(goldLocked) return;
+  goldSelectedOp=op;
+  [...document.querySelectorAll('#goldOperation .step-btn')].forEach(b=>b.style.outline='none');
+  el.style.outline='3px solid #2563eb';
+}
+function checkGoldAnswer(){
+  if(goldLocked) return;
+  const item=goldData[goldIndex];
+  const ans=document.getElementById('goldAnswer').value.trim();
+  const fb=document.getElementById('goldFeedback');
+
+  if(!goldSelectedPair || !goldSelectedOp || !ans){
+    fb.textContent='Complete all 3 steps first.';
+    fb.className='feedback badText';
+    return;
+  }
+
+  goldLocked=true;
+  const pairCorrect = goldSelectedPair===item.pairAnswer;
+  const opCorrect = goldSelectedOp===item.opAnswer;
+  const ansCorrect = ans===item.answer;
+
+  if(pairCorrect && opCorrect && ansCorrect){
+    goldCorrect++;
+    fb.textContent='Correct! You solved the situation.';
+    fb.className='feedback goodText';
+    [...document.querySelectorAll('#goldNumbers .picture-btn')].forEach(b=>{ if(b.textContent===goldSelectedPair) b.classList.add('good'); });
+    [...document.querySelectorAll('#goldOperation .step-btn')].forEach(b=>{ if(b.textContent===goldSelectedOp) b.classList.add('good'); });
+  }else{
+    fb.textContent='Check the numbers, the operation, and the final answer.';
+    fb.className='feedback badText';
+  }
+}
+function nextGold(){
+  if(goldIndex < goldData.length-1){ goldIndex++; renderGold(); }
+  else{
+    document.getElementById('goldProgress').style.width='100%';
+    const w=document.getElementById('goldWinner');
+    w.textContent='Gold complete! You got ' + goldCorrect + ' out of ' + goldData.length + '.';
+    w.classList.add('show');
+    updateStudentReport();
+  }
+}
+function resetGold(){ goldIndex=0; goldCorrect=0; goldSelectedPair=null; goldSelectedOp=null; renderGold(); }
+function speakGold(){
+  const item=goldData[goldIndex];
+  speakText(item.text + ' Step 1, find the numbers. Step 2, choose the operation. Step 3, type the answer.');
+}
+
+/* Reports */
+function parsePct(score){
+  const parts=String(score).split('/');
+  if(parts.length!==2) return 0;
+  const a=Number(parts[0]), b=Number(parts[1]);
+  return b ? Math.round((a/b)*100) : 0;
+}
+function getReports(){
+  try{return JSON.parse(localStorage.getItem(REPORT_KEY) || '[]');}
+  catch(e){return [];}
+}
+function setReports(data){ localStorage.setItem(REPORT_KEY, JSON.stringify(data)); }
+function updateStudentReport(){
+  const name=getStudentName();
+  if(name==='No student selected') return;
+  const reports=getReports();
+  let existing=reports.find(r=>r.name===name);
+  const bronzeScoreText=bronzeCorrect + '/' + bronzeData.length;
+  const silverScoreText=silverCorrect + '/' + silverData.length;
+  const goldScoreText=goldCorrect + '/' + goldData.length;
+  if(existing){
+    existing.bronze=bronzeScoreText; existing.silver=silverScoreText; existing.gold=goldScoreText; existing.updated=new Date().toLocaleString();
+  }else{
+    reports.push({name:name, bronze:bronzeScoreText, silver:silverScoreText, gold:goldScoreText, updated:new Date().toLocaleString()});
+  }
+  setReports(reports);
+  renderReportTable();
+}
+function saveCurrentStudent(){
+  if(getStudentName()==='No student selected'){ alert('Please choose a student first.'); return; }
+  updateStudentReport();
+  alert('Student report saved on this device.');
+}
+function renderReportTable(){
+  const body=document.getElementById('reportBody');
+  body.innerHTML='';
+  const reports=getReports();
+  reports.forEach(r=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+r.name+'</td><td>'+r.bronze+'</td><td>'+r.silver+'</td><td>'+r.gold+'</td><td>'+(r.updated||'')+'</td>';
+    body.appendChild(tr);
+  });
+  document.getElementById('sumStudents').textContent=reports.length;
+  const avg=(key)=>{
+    if(!reports.length) return '0%';
+    const total=reports.reduce((s,r)=>s+parsePct(r[key]),0);
+    return Math.round(total/reports.length)+'%';
+  };
+  document.getElementById('avgBronze').textContent=avg('bronze');
+  document.getElementById('avgSilver').textContent=avg('silver');
+  document.getElementById('avgGold').textContent=avg('gold');
+}
+function downloadCSV(){
+  const reports=getReports();
+  const rows=[['Student','Bronze','Silver','Gold','Updated']].concat(reports.map(r=>[r.name,r.bronze,r.silver,r.gold,r.updated || '']));
+  const csv=rows.map(row=>row.map(cell=>'\"'+String(cell).replace(/\"/g,'\"\"')+'\"').join(',')).join('\n');
+  const blob=new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url; link.download='math_session2_report.csv';
+  document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+}
+function clearAllReports(){
+  if(confirm('Clear all saved reports on this device?')){
+    localStorage.removeItem(REPORT_KEY);
+    renderReportTable();
+  }
+}
+
+/* Reset all */
+function resetAllActivities(){
+  bronzeIndex=0; bronzeCorrect=0; bronzeLocked=false;
+  silverIndex=0; silverCorrect=0; silverLocked=false; silverSelectedOp=null;
+  goldIndex=0; goldCorrect=0; goldLocked=false; goldSelectedPair=null; goldSelectedOp=null;
+  renderBronze(); renderSilver(); renderGold();
+}
+
+/* Init */
+renderBronze();
+renderSilver();
+renderGold();
+renderReportTable();
+</script>
+</body>
+</html>
